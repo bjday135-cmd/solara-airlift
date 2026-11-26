@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./flight.css">
+<title>Solara Airlift</title>
+</head>
+<body>
+<main>
+<canvas id="view" aria-label="Solara Island flight view"></canvas>
+<header><div class="identity"><span class="emblem">✦</span><div><h1>SOLARA <i>AIRLIFT</i></h1><small>PELAGIC FLIGHT SERVICE</small></div></div><nav aria-label="Sorties"></nav><div id="clock"></div></header>
+<section id="dispatch" class="glass" aria-live="polite"></section>
+<div id="bearing" class="glass"></div>
+<div id="marker" hidden></div>
+<div id="callout" role="status"></div>
+<section id="map" class="glass"><div>SECTOR MAP <span>▲ N</span></div><canvas width="182" height="147" aria-label="Navigation map"></canvas><small>SOLARA ATOLL</small></section>
+<section id="panel" class="glass" aria-label="Flight instruments">
+<div class="readout"><small>AIRSPEED / KT</small><strong id="speed"></strong><small>ALTITUDE / FT</small><strong id="alt"></strong></div>
+<canvas id="dials" width="398" height="98" aria-label="Airspeed, attitude, altimeter and heading"></canvas>
+<div id="systems"></div>
+</section>
+<footer><span><kbd>WASD</kbd> Pitch & bank</span><span><kbd>SHIFT</kbd> <kbd>CTRL</kbd> Power</span><span><kbd>SPACE</kbd> Action</span><span><kbd>X</kbd> Dump fuel</span><span><kbd>C</kbd> Camera</span><span><kbd>P</kbd> Pause</span><span><kbd>M</kbd> Audio</span><span><kbd>R</kbd> Restart</span></footer>
+</main>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/flight.js"></script>
+</body>
+</html>
