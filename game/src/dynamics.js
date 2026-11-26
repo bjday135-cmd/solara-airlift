@@ -1,4 +1,4 @@
-import { ground, strip } from './geography.js';
+import { ground, strip, towers } from './geography.js';
 export const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 export const degrees=(r)=>r*180/Math.PI;
 export const heading=(r)=>(Math.round(degrees(r))%360+360)%360;
@@ -50,6 +50,12 @@ export function fly(p,keys,dt){
   p.x+=(Math.sin(p.yaw)*p.speed+(p.surface?0:breeze.x))*dt;
   p.z+=(-Math.cos(p.yaw)*p.speed+(p.surface?0:breeze.z))*dt;
   p.y+=p.vertical*dt;
+  const obstruction=towers.find(t=>Math.abs(p.x-t.x)<t.w/2+4&&Math.abs(p.z-t.z)<t.d/2+4);
+  if(obstruction && p.y<ground(obstruction.x,obstruction.z)+obstruction.h+3){
+    p.crashed=true;
+    p.hull=0;
+    return 'crash';
+  }
   const onStrip=runwayAt(p.x,p.z);
   const terrain=onStrip?strip.y:ground(p.x,p.z);
   const floor=Math.max(0,terrain)+4.05;

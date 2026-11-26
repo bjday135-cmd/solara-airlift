@@ -1,8 +1,8 @@
-import { ground, randomSource, strip, depot, hiker } from './geography.js';
+import { ground, randomSource, strip, depot, hiker, towers } from './geography.js';
 const T=globalThis.THREE;
 const pigments={
   sand:new T.Color(0xeec783), grass:new T.Color(0x5c9b3b),
-  forest:new T.Color(0x227152), stone:new T.Color(0x71877a)
+  forest:new T.Color(0x227152), stone:new T.Color(0x777b70), crown:new T.Color(0xb7a984)
 };
 
 function terrain(scene){
@@ -19,7 +19,9 @@ function terrain(scene){
     const patch=.51+.22*Math.cos(x*.043-z*.021)+.20*Math.sin(x*.065+z*.054);
     const slope=Math.hypot(ground(x+4,z)-y,ground(x,z+4)-y)/4;
     tint.copy(pigments.grass).lerp(pigments.forest,patch).lerp(pigments.sand,1-green);
-    tint.lerp(pigments.stone,T.MathUtils.smoothstep(slope,.65,1.3)*green*.77);
+    const exposed=Math.max(T.MathUtils.smoothstep(slope,.64,1.39)*.84,T.MathUtils.smoothstep(y,173,255)*.87);
+    tint.lerp(pigments.stone,exposed*green);
+    tint.lerp(pigments.crown,T.MathUtils.smoothstep(y,255,380)*.56);
     tint.multiplyScalar(.89+.14*Math.sin(x*.25+z*.15)**2);
     colors.push(tint.r,tint.g,tint.b);
   }
@@ -62,7 +64,8 @@ function vegetation(scene){
     const nearDepot=Math.hypot(x-depot.x,z-depot.z)<77;
     const nearHiker=Math.hypot(x-hiker.x,z-hiker.z)<72;
     const harbor=x>30&&x<245&&z>-565&&z<-200;
-    if(y<3||y>180||nearStrip||nearDepot||nearHiker||harbor||
+    const downtown=towers.some(t=>Math.abs(x-t.x)<t.w/2+10&&Math.abs(z-t.z)<t.d/2+10);
+    if(y<3||y>180||downtown||nearStrip||nearDepot||nearHiker||harbor||
         (y>30&&Math.sin(x*.022+z*.014)<-.24)) continue;
     spots.push([x,y,z,.53+random()*1.05,random()*7]);
   }
